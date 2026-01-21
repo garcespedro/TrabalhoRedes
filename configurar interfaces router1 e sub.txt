@@ -1,0 +1,160 @@
+configurar interfaces router1 e subinterfaces 
+
+enable
+configure terminal
+
+
+ interface gigabitethernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.196.0.241 255.255.255.240
+ description Gateway Producao LAN1
+ exit
+
+ interface gigabitethernet0/0.20
+ encapsulation dot1Q 20
+ ip address 10.196.1.17 255.255.255.240
+ description Gateway Gestao LAN1
+ exit
+
+
+ interface gigabitethernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.196.1.1 255.255.255.240
+ description Gateway Vendas LAN1
+ exit
+
+
+ interface gigabitethernet0/0.40
+ encapsulation dot1Q 40
+ ip address 10.196.0.225 255.255.255.240
+ description Gateway Informatica LAN1
+ exit
+
+ interface gigabitethernet0/0
+ no shutdown
+
+
+
+ exit
+ interface gigabitethernet0/1
+ ip address 10.196.1.33 255.255.255.252
+ description Ligacao a R4R2
+ no shutdown
+
+
+
+ exit
+ interface gigabitethernet0/2
+ ip address 10.196.1.37 255.255.255.252
+ description Ligacao a R5R3
+ no shutdown
+
+
+
+ exit
+
+
+configurar router 2
+
+ enable
+ configure terminal
+
+ interface gigabitethernet0/0.10
+ encapsulation dot1Q 10
+ ip address 10.196.0.193 255.255.255.224
+ description Gateway Producao LAN2
+ exit
+
+ interface gigabitethernet0/0.40
+ encapsulation dot1Q 40
+ ip address 10.196.0.129 255.255.255.192
+ description Gateway Informatica LAN2
+ exit
+
+ interface gigabitethernet0/0
+ no shutdown
+
+
+
+ exit
+
+ interface gigabitethernet0/1
+ ip address 10.196.1.42 255.255.255.252
+ description Ligacao a R4R2
+ no shutdown
+
+ exit
+
+
+r4
+
+
+ enable
+ configure terminal
+
+ interface gigabitethernet0/0
+ ip address 10.196.1.34 255.255.255.252
+ description Ligacao a R1 (R1R4)
+ no shutdown
+
+
+
+ exit
+ interface gigabitethernet0/1
+ ip address 10.196.1.41 255.255.255.252
+ description Ligacao a R2 (R4R2)
+ no shutdown
+
+
+
+ exit
+
+
+router 3
+
+ enable
+ configure terminal
+
+ interface gigabitethernet0/0.30
+ encapsulation dot1Q 30
+ ip address 10.196.0.65 255.255.255.192
+ description Gateway Vendas LAN3
+ exit
+
+
+ interface gigabitethernet0/0.40
+ encapsulation dot1Q 40
+ ip address 10.196.0.1 255.255.255.192
+ description Gateway Informatica LAN3
+ exit
+
+ interface gigabitethernet0/0
+ no shutdown
+
+ interface gigabitethernet0/1
+ ip address 10.196.1.46 255.255.255.252
+ description Ligacao a R5R3
+ no shutdown
+ exit
+
+
+configurar r5
+
+ enable
+ configure terminal
+
+ interface gigabitethernet0/0
+ ip address 10.196.1.38 255.255.255.252
+ description Ligacao a R1 (R1R5)
+ no shutdown
+
+
+ exit
+ interface gigabitethernet0/1
+ ip address 10.196.1.45 255.255.255.252
+ description Ligacao a R3 (R5R3)
+ no shutdown
+
+
+
+ exit

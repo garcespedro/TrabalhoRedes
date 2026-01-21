@@ -1,0 +1,85 @@
+configurar rip v2
+
+r1
+
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+network 10.196.0.224
+network 10.196.0.240
+network 10.196.1.0
+network 10.196.1.16
+network 10.196.1.32
+network 10.196.1.36
+
+passive-interface gigabitethernet0/0.40
+passive-interface gigabitethernet0/0.10
+passive-interface gigabitethernet0/0.30 
+passive-interface gigabitethernet0/0.20 
+
+exit
+
+
+r2
+
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+network 10.196.0.128
+network 10.196.0.192
+network 10.196.1.40
+
+passive-interface gigabitethernet0/0.40
+passive-interface gigabitethernet0/0.10
+
+exit
+
+
+r3
+
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+network 10.196.0.64
+network 10.196.0.0
+network 10.196.1.44
+
+passive-interface gigabitethernet0/0.30
+passive-interface gigabitethernet0/0.40 
+ 
+exit
+
+
+r4
+
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+network 10.196.1.32
+network 10.196.1.40 
+exit
+
+
+r5
+
+enable
+configure terminal
+
+router rip
+version 2
+no auto-summary
+network 10.196.1.36
+network 10.196.1.44 
+exit
